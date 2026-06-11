@@ -1,0 +1,160 @@
+{
+  "themes": [
+    {
+      "slug": "capital-allocation",
+      "name": "Capital Allocation",
+      "description": "Cash, reinvestment, dividends, buybacks, acquisitions, resource allocation."
+    },
+    {
+      "slug": "long-termism",
+      "name": "Long-Termism",
+      "description": "Owner orientation, patience, compounding, resisting quarterly pressure."
+    },
+    {
+      "slug": "customer-obsession",
+      "name": "Customer Obsession",
+      "description": "Working backwards, customer trust, service quality."
+    },
+    {
+      "slug": "culture",
+      "name": "Culture",
+      "description": "Values, norms, talent density, context, decentralization."
+    },
+    {
+      "slug": "product-taste",
+      "name": "Product Taste",
+      "description": "Craft, simplicity, product quality, user experience."
+    },
+    {
+      "slug": "strategy",
+      "name": "Strategy",
+      "description": "Moats, markets, positioning, tradeoffs, competition."
+    },
+    {
+      "slug": "risk",
+      "name": "Risk",
+      "description": "Cycles, margin of safety, uncertainty, incentives, fragility."
+    },
+    {
+      "slug": "management",
+      "name": "Management",
+      "description": "Leverage, one-on-ones, org design, execution systems."
+    },
+    {
+      "slug": "hiring",
+      "name": "Hiring & Talent",
+      "description": "Talent density, roles, teams, performance, interviews."
+    },
+    {
+      "slug": "crisis",
+      "name": "Crisis Communication",
+      "description": "Layoffs, downturns, hard truths, stakeholder trust."
+    },
+    {
+      "slug": "distribution",
+      "name": "Distribution",
+      "description": "Sales, go-to-market, adoption, positioning, demand creation."
+    },
+    {
+      "slug": "incentives",
+      "name": "Incentives",
+      "description": "Reward systems, principal-agent problems, behavior design."
+    },
+    {
+      "slug": "founder-mode",
+      "name": "Founder Mode",
+      "description": "Founder-led operating style, taste, directness, mission."
+    },
+    {
+      "slug": "markets",
+      "name": "Markets",
+      "description": "Market selection, revenue quality, power laws, category timing."
+    },
+    {
+      "slug": "ai-future",
+      "name": "AI & Future",
+      "description": "Technology shifts, AI, abundance, strategic inflection."
+    }
+  ],
+  "highlight_types": [
+    "definition",
+    "principle",
+    "warning",
+    "mental_model",
+    "operating_advice",
+    "communication_example",
+    "contrarian_take",
+    "decision_rule",
+    "culture_rule",
+    "quote"
+  ],
+  "collections": [
+    {
+      "slug": "ceo-canon",
+      "name": "CEO Canon",
+      "themes": [
+        "long-termism",
+        "culture",
+        "strategy",
+        "crisis"
+      ]
+    },
+    {
+      "slug": "investor-canon",
+      "name": "Investor Canon",
+      "themes": [
+        "capital-allocation",
+        "risk",
+        "markets",
+        "long-termism"
+      ]
+    },
+    {
+      "slug": "product-taste-canon",
+      "name": "Product Taste Canon",
+      "themes": [
+        "product-taste",
+        "customer-obsession",
+        "strategy"
+      ]
+    },
+    {
+      "slug": "culture-talent-canon",
+      "name": "Culture & Talent Canon",
+      "themes": [
+        "culture",
+        "hiring",
+        "management",
+        "incentives"
+      ]
+    },
+    {
+      "slug": "startup-operator-canon",
+      "name": "Startup Operator Canon",
+      "themes": [
+        "founder-mode",
+        "distribution",
+        "markets",
+        "management"
+      ]
+    },
+    {
+      "slug": "crisis-communication-canon",
+      "name": "Crisis Communication Canon",
+      "themes": [
+        "crisis",
+        "culture",
+        "long-termism"
+      ]
+    },
+    {
+      "slug": "capital-allocation-canon",
+      "name": "Capital Allocation Canon",
+      "themes": [
+        "capital-allocation",
+        "risk",
+        "long-termism"
+      ]
+    }
+  ]
+}

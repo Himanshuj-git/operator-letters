@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operator Canon — Prototype</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --soft-ink: #404040;
+      --muted: #737373;
+      --paper: #FAF7F0;
+      --linen: #F1EADF;
+      --border: #E4DED3;
+      --accent: #7A4E2D;
+      --deep: #2F2118;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 36px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250,247,240,0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    nav a {
+      color: var(--soft-ink);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin: 0 0 24px;
+      color: var(--deep);
+    }
+    .subhead {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--soft-ink);
+      max-width: 680px;
+    }
+    .cta-row { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--deep);
+      background: var(--deep);
+      color: var(--paper);
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--deep);
+    }
+    .reader-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(47,33,24,0.10);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .eyebrow { color: var(--accent); text-transform: uppercase; font-size: 12px; letter-spacing: 0.12em; font-weight: 800; }
+    .doc-title {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 34px;
+      line-height: 1.05;
+      margin: 10px 0 10px;
+      letter-spacing: -0.03em;
+    }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--soft-ink);
+      margin: 24px 0;
+    }
+    .reader-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--linen);
+      color: var(--deep);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+    .section h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 36px;
+      letter-spacing: -0.035em;
+      margin: 0 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255,255,255,0.68);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--deep);
+      color: var(--paper);
+      font-weight: 800;
+      margin-bottom: 14px;
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 22px;
+    }
+    .card p { color: var(--soft-ink); line-height: 1.5; margin: 0 0 12px; }
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 720px) 220px;
+      gap: 32px;
+      align-items: start;
+    }
+    .toc, .sidebar {
+      position: sticky;
+      top: 96px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .document {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 44px;
+    }
+    .document h2 {
+      font-size: 44px;
+      line-height: 1.05;
+    }
+    .document p {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 20px;
+      line-height: 1.65;
+      color: var(--soft-ink);
+    }
+    .highlight {
+      background: linear-gradient(transparent 55%, rgba(122,78,45,0.16) 55%);
+      border-radius: 2px;
+    }
+    footer {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    @media (max-width: 900px) {
+      header { padding: 18px 20px; }
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .reader-layout { grid-template-columns: 1fr; }
+      .toc, .sidebar { position: static; }
+      .document { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Operator Canon</div>
+    <nav>
+      <a href="#library">Library</a>
+      <a href="#collections">Collections</a>
+      <a href="#reader">Reader</a>
+      <a href="#highlights">Highlights</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Primary-source business writing</div>
+        <h1>Read the source.</h1>
+        <p class="subhead">The shareholder letters, founder memos, culture decks, strategy essays, and investor notes that shaped modern companies — organized for skimming, deep reading, highlighting, and sharing.</p>
+        <div class="cta-row">
+          <a class="btn" href="#library">Start reading the canon</a>
+          <a class="btn secondary" href="#reader">View reader concept</a>
+        </div>
+      </div>
+      <aside class="reader-card">
+        <div class="eyebrow">Today’s Canon</div>
+        <div class="doc-title">1997 Letter to Shareholders</div>
+        <div class="meta">Jeff Bezos · Amazon · Shareholder letter · Source-linked</div>
+        <div class="quote">“This is Day 1 for the Internet and, if we execute well, for Amazon.com.”</div>
+        <div class="reader-actions">
+          <span class="chip">Skim first</span>
+          <span class="chip">Save passage</span>
+          <span class="chip">Create quote card</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="library" class="section">
+      <h2>Start with the canon</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="avatar">WB</div>
+          <h3>Warren Buffett</h3>
+          <p>Owner orientation, capital allocation, incentives, and long-term compounding.</p>
+          <span class="chip">Shareholder letters</span>
+        </article>
+        <article class="card">
+          <div class="avatar">PG</div>
+          <h3>Paul Graham</h3>
+          <p>Startup essays on growth, founders, product, taste, and doing things that don’t scale.</p>
+          <span class="chip">Essays</span>
+        </article>
+        <article class="card">
+          <div class="avatar">HM</div>
+          <h3>Howard Marks</h3>
+          <p>Risk, cycles, second-level thinking, and the psychology of markets.</p>
+          <span class="chip">Memos</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="collections" class="section">
+      <h2>Collections for operators</h2>
+      <div class="grid">
+        <article class="card"><h3>CEO Canon</h3><p>Long-term thinking, culture, communication, and capital allocation.</p></article>
+        <article class="card"><h3>Product Taste Canon</h3><p>Jobs, Bezos, Basecamp, Slack, and the craft of making things people love.</p></article>
+        <article class="card"><h3>Investor Canon</h3><p>Buffett, Munger, Marks, Bogle, Dalio, and Gurley on risk and return.</p></article>
+      </div>
+    </section>
+
+    <section id="reader" class="section">
+      <h2>Minimal reader</h2>
+      <div class="reader-layout">
+        <aside class="toc">
+          <strong>Skim</strong><br><br>
+          Why it matters<br>
+          Key ideas<br>
+          Best passages<br>
+          Related sources
+        </aside>
+        <article class="document">
+          <div class="eyebrow">Source-linked preview</div>
+          <h2>Good Product Manager / Bad Product Manager</h2>
+          <div class="meta">Ben Horowitz · a16z · Product/management essay</div>
+          <p>A good product manager takes responsibility for the success of the product. This document is useful because it turns a vague role into a standard of ownership.</p>
+          <p><span class="highlight">Best passages should feel like operating standards, not motivational quotes.</span> The highlight layer stays small: save, tag, cite, share.</p>
+          <p>The original source is always visible. The app should never hide where the writing came from.</p>
+        </article>
+        <aside class="sidebar">
+          <strong>Actions</strong><br><br>
+          Save highlight<br>
+          Copy citation<br>
+          Create quote card<br>
+          Add to CEO Canon
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Operator Canon · Skip the thread. Read the source.
+  </footer>
+</body>
+</html>

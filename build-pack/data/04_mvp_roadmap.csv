@@ -1,0 +1,11 @@
+phase,timeframe,task,owner,priority,success_metric
+0. Rights-safe seed,Week 1,Import source metadata for 25 leaders/collections.,Content/Ops,P0,25 collection pages live with official links and source notes.
+0. Rights-safe seed,Week 1,"Create rights status, image status, and citation metadata fields.",Engineering,P0,Every source has host/link/review status.
+1. Reading MVP,Weeks 2–4,"Build library, profile, work, and reader pages.",Engineering/Product,P0,"Readable MVP with search, tags, and highlights."
+1. Reading MVP,Weeks 2–4,"Add skim mode: section outline, 3–7 key ideas, 10 highlighted passages.",Editorial,P0,Users can decide what to read in under 60 seconds.
+1. Reading MVP,Weeks 2–4,Add shareable quote cards with source attribution.,Growth/Design,P0,At least 15% of activated users share one card.
+2. CXO layer,Month 2,"Create role-based reading paths: CEO, CFO, Product, Investor, People/Culture.",Editorial,P1,5 curated paths with 20+ items each.
+2. CXO layer,Month 2,"Weekly executive brief: one source, three questions, one action.",Growth/Editorial,P1,Newsletter >35% open rate.
+2. CXO layer,Month 2,Permission outreach to top 10 rights holders.,Legal/Ops,P1,3 yes/limited-permission replies or partnership conversations.
+3. Paid product,Month 3,"Launch Pro: advanced search, private highlights, team reading rooms.",Product/Engineering,P2,2–5% free-to-paid conversion.
+3. Paid product,Month 3,Team/CXO plan: company collections and discussion prompts.,Sales/Product,P2,5 pilot teams.

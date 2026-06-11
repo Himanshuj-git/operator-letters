@@ -1,0 +1,677 @@
+{
+  "project": "Operator Canon",
+  "created": "2026-06-10",
+  "principle": "Rights-safe primary-source archive. Store metadata and canonical links first; full-text only when public-domain, licensed, explicitly permitted, or cleared by counsel.",
+  "content_adapters": [
+    {
+      "adapter": "html_archive",
+      "use_for": [
+        "Paul Graham",
+        "AVC",
+        "Joel on Software",
+        "pmarchive",
+        "Basecamp Getting Real"
+      ],
+      "stores": [
+        "title",
+        "url",
+        "date",
+        "author",
+        "html_section_map",
+        "short_excerpt",
+        "summary",
+        "tags"
+      ],
+      "full_text_storage": "requires rights status = cleared"
+    },
+    {
+      "adapter": "pdf_report",
+      "use_for": [
+        "Berkshire letters",
+        "Amazon annual reports",
+        "Oaktree memos"
+      ],
+      "stores": [
+        "title",
+        "url",
+        "year",
+        "pdf_hash",
+        "page_count",
+        "letter_page_range",
+        "short_excerpt",
+        "summary"
+      ],
+      "full_text_storage": "internal processing only unless cleared"
+    },
+    {
+      "adapter": "sec_filing",
+      "use_for": [
+        "Facebook S-1",
+        "Airbnb S-1",
+        "Amazon/Google SEC filings"
+      ],
+      "stores": [
+        "filing_accession",
+        "cik",
+        "filing_url",
+        "section_anchor",
+        "short_excerpt",
+        "summary"
+      ],
+      "full_text_storage": "review; SEC source easier to cite but still handle copyright/issuer content carefully"
+    },
+    {
+      "adapter": "official_book_page",
+      "use_for": [
+        "Steve Jobs Archive",
+        "Stripe Poor Charlie’s Almanack",
+        "Navalmanack",
+        "Principles"
+      ],
+      "stores": [
+        "chapter_url",
+        "chapter_title",
+        "license_note",
+        "short_excerpt",
+        "summary"
+      ],
+      "full_text_storage": "only if terms explicitly allow"
+    },
+    {
+      "adapter": "image_source",
+      "use_for": [
+        "Wikimedia Commons",
+        "official press pages"
+      ],
+      "stores": [
+        "source_page",
+        "file_url",
+        "license",
+        "creator",
+        "attribution",
+        "dimensions",
+        "last_checked"
+      ],
+      "full_image_storage": "only if license/permission allows"
+    }
+  ],
+  "collections": [
+    {
+      "priority": 1,
+      "name": "Warren Buffett",
+      "company": "Berkshire Hathaway",
+      "canon": "Annual shareholder letters and Owner’s Manual style writing",
+      "primary_url": "https://www.berkshirehathaway.com/letters/letters.html",
+      "secondary_url": "https://www.berkshirehathaway.com/reports.html",
+      "availability_online": "Very high — official annual letters/reports archive.",
+      "content_format": "HTML/PDF annual letters and reports",
+      "recommended_mvp_status": "Index + link; request permission before republishing full texts.",
+      "ingestion_policy": "Store metadata, title, year, source URL, short excerpts, editorial summaries; cache PDFs only for internal processing until rights are cleared.",
+      "best_initial_works": "Letters: 1983, 1984, 1996, 2001, 2008, 2011, 2014, 2023.",
+      "notes": "The flagship corpus for capital allocation and owner orientation."
+    },
+    {
+      "priority": 2,
+      "name": "Jeff Bezos",
+      "company": "Amazon",
+      "canon": "Amazon shareholder letters / Day 1 philosophy",
+      "primary_url": "https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx",
+      "secondary_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=10-k",
+      "availability_online": "Very high — official Amazon IR archive and SEC filings.",
+      "content_format": "Annual report PDFs, shareholder letters, SEC filings",
+      "recommended_mvp_status": "Index + link; host only if Amazon permission or SEC-safe extraction policy is approved.",
+      "ingestion_policy": "Store metadata and excerpts; parse annual reports to locate shareholder-letter section.",
+      "best_initial_works": "1997, 2001, 2006, 2015, 2016, 2018, 2020.",
+      "notes": "Anchor for customer obsession, high-velocity decisions, invention, and long-termism."
+    },
+    {
+      "priority": 3,
+      "name": "Paul Graham",
+      "company": "Y Combinator / Viaweb",
+      "canon": "Startup essays",
+      "primary_url": "https://www.paulgraham.com/articles.html",
+      "secondary_url": "https://www.ycombinator.com/library",
+      "availability_online": "Essentially complete — official essay archive.",
+      "content_format": "HTML essays",
+      "recommended_mvp_status": "Index + link; ask for permission before full-text hosting.",
+      "ingestion_policy": "Store essay metadata, URL, short excerpts, topic tags, summaries; canonical links to original.",
+      "best_initial_works": "Do Things that Don’t Scale; Startup = Growth; Maker’s Schedule, Manager’s Schedule; How to Start a Startup; Founder Mode.",
+      "notes": "Best for founders, product people, and early-stage operators."
+    },
+    {
+      "priority": 4,
+      "name": "Howard Marks",
+      "company": "Oaktree Capital",
+      "canon": "Memos from Howard Marks",
+      "primary_url": "https://www.oaktreecapital.com/insights",
+      "secondary_url": "https://www.oaktreecapital.com/docs/default-source/memos/the-complete-collection.pdf",
+      "availability_online": "Very high — official memos page and complete public collection.",
+      "content_format": "HTML/PDF memos",
+      "recommended_mvp_status": "Index + link; request permission before hosting memo text.",
+      "ingestion_policy": "Store memo metadata, date, topic, URL, short excerpts; summarize risk and cycle themes.",
+      "best_initial_works": "The Most Important Thing; Dare to Be Great; Sea Change; What Really Matters.",
+      "notes": "Investing risk, cycles, second-level thinking."
+    },
+    {
+      "priority": 5,
+      "name": "Charlie Munger",
+      "company": "Berkshire Hathaway / Wesco",
+      "canon": "Wesco letters; Poor Charlie’s Almanack talks",
+      "primary_url": "https://www.berkshirehathaway.com/wesco/WescoHome.html",
+      "secondary_url": "https://www.stripe.press/poor-charlies-almanack",
+      "availability_online": "High — Wesco letters official; Poor Charlie’s Almanack is free to read online via Stripe Press.",
+      "content_format": "HTML annual letters; online book chapters",
+      "recommended_mvp_status": "Index + link; permission needed for broad republication.",
+      "ingestion_policy": "Store metadata and brief excerpts; link to Berkshire and Stripe pages.",
+      "best_initial_works": "Wesco 1997–2009; Psychology of Human Misjudgment; Harvard School Commencement Speech.",
+      "notes": "Mental models, incentives, ethics, practical wisdom."
+    },
+    {
+      "priority": 6,
+      "name": "Steve Jobs",
+      "company": "Apple / Pixar / NeXT",
+      "canon": "Make Something Wonderful; speeches, emails, notes",
+      "primary_url": "https://book.stevejobsarchive.com/",
+      "secondary_url": "https://stevejobsarchive.com/publications",
+      "availability_online": "High but curated — official Steve Jobs Archive publication.",
+      "content_format": "Online book, EPUB, speeches, correspondence",
+      "recommended_mvp_status": "Index + link; avoid copying photos or full chapters without permission.",
+      "ingestion_policy": "Store chapter metadata and short excerpts; link to official online book.",
+      "best_initial_works": "Make Something Wonderful; 2005 Stanford commencement; product/design emails.",
+      "notes": "Taste, craft, product conviction, company building."
+    },
+    {
+      "priority": 7,
+      "name": "Andy Grove",
+      "company": "Intel",
+      "canon": "Intel speeches; High Output Management; strategic inflection points",
+      "primary_url": "https://www.intel.com/pressroom/archive/speeches/ag080998.htm",
+      "secondary_url": "https://www.intel.com/pressroom/archive/speeches/",
+      "availability_online": "Partial — selected official Intel speeches; major books remain paid/copyrighted.",
+      "content_format": "Official speech pages; commercial books",
+      "recommended_mvp_status": "Index official speeches; link to books, do not host book text.",
+      "ingestion_policy": "Store speech metadata and summaries; book pages only as bibliographic records.",
+      "best_initial_works": "Academy of Management speech; Only the Paranoid Survive; High Output Management.",
+      "notes": "Best operator corpus for management systems and inflection points."
+    },
+    {
+      "priority": 8,
+      "name": "Bill Gates",
+      "company": "Microsoft / Gates Foundation",
+      "canon": "Internet Tidal Wave memo; GatesNotes; annual letters",
+      "primary_url": "https://www.gatesnotes.com/",
+      "secondary_url": "https://news.microsoft.com/announcement/bill-gates-internet-tidal-wave-memo-predicts-the-potential-of-the-world-wide-web/",
+      "availability_online": "High but scattered — GatesNotes is official; historic memo is available via Microsoft/news/archive and other sources.",
+      "content_format": "Blog posts, letters, historic memo, foundation writing",
+      "recommended_mvp_status": "Index + link; use brief excerpts; seek permission for full-text republication.",
+      "ingestion_policy": "Store metadata and canonical URLs; treat Microsoft memo as historically important but rights-sensitive.",
+      "best_initial_works": "Internet Tidal Wave; Gates annual letters; technology and philanthropy essays.",
+      "notes": "Strategy pivots, philanthropy, learning."
+    },
+    {
+      "priority": 9,
+      "name": "Reed Hastings",
+      "company": "Netflix",
+      "canon": "Netflix Culture Memo / culture deck",
+      "primary_url": "https://jobs.netflix.com/culture",
+      "secondary_url": "https://about.netflix.com/news/sharing-our-latest-culture-memo",
+      "availability_online": "High — current official culture memo online; original deck historically public.",
+      "content_format": "Culture memo web page; deck/PDF variants",
+      "recommended_mvp_status": "Index official current memo; link to original deck.",
+      "ingestion_policy": "Store section metadata and short excerpts; link out.",
+      "best_initial_works": "Freedom & Responsibility; Keeper Test; Context not Control.",
+      "notes": "Culture, talent density, alignment."
+    },
+    {
+      "priority": 10,
+      "name": "Ray Dalio",
+      "company": "Bridgewater Associates",
+      "canon": "Principles",
+      "primary_url": "https://www.principles.com/",
+      "secondary_url": "https://www.bridgewater.com/research-and-insights",
+      "availability_online": "Substantial — official principles site; books remain commercial.",
+      "content_format": "Web principles, essays, books",
+      "recommended_mvp_status": "Index public principles; link to books.",
+      "ingestion_policy": "Store principle titles, URLs, short summaries; avoid full book replication.",
+      "best_initial_works": "Life Principles; Work Principles; economic machine essays/videos.",
+      "notes": "Decision systems, radical transparency, macro frameworks."
+    },
+    {
+      "priority": 11,
+      "name": "Ben Horowitz",
+      "company": "Andreessen Horowitz / Opsware",
+      "canon": "Management and product essays",
+      "primary_url": "https://a16z.com/good-product-manager-bad-product-manager/",
+      "secondary_url": "https://a16z.com/author/ben-horowitz/",
+      "availability_online": "High — key essays public on a16z; books paid.",
+      "content_format": "Blog posts/essays; commercial books",
+      "recommended_mvp_status": "Index + link; short excerpts only.",
+      "ingestion_policy": "Store a16z URLs, metadata, topics, excerpts, and summaries.",
+      "best_initial_works": "Good Product Manager/Bad Product Manager; Why We Prefer Founding CEOs; Peacetime CEO/Wartime CEO.",
+      "notes": "CEO craft, product accountability, leadership under stress."
+    },
+    {
+      "priority": 12,
+      "name": "Marc Andreessen",
+      "company": "Andreessen Horowitz / Netscape / Opsware",
+      "canon": "pmarca archive; a16z essays",
+      "primary_url": "https://pmarchive.com/",
+      "secondary_url": "https://a16z.com/the-pmarca-blog-archive-is-back-as-an-ebook/",
+      "availability_online": "High — pmarca archive and a16z-hosted pieces are public.",
+      "content_format": "HTML archive; PDF ebook; essays",
+      "recommended_mvp_status": "Index + link; permission before full-text hosting.",
+      "ingestion_policy": "Store post titles, dates, source URLs, short excerpts, summaries.",
+      "best_initial_works": "The only thing that matters; Why not to do a startup; It’s Time to Build; Software is Eating the World.",
+      "notes": "Markets, startups, tech strategy, contrarian worldview."
+    },
+    {
+      "priority": 13,
+      "name": "Larry Page & Sergey Brin",
+      "company": "Google / Alphabet",
+      "canon": "Google Founders’ IPO Letter and later founder letters",
+      "primary_url": "https://abc.xyz/investor/founders-letters/ipo-letter/default.aspx",
+      "secondary_url": "https://abc.xyz/investor/founders-letters/",
+      "availability_online": "High — Alphabet investor-relations founder letters are official.",
+      "content_format": "HTML investor letters; SEC filings",
+      "recommended_mvp_status": "Index + link; investor filings may be easier to cite but still check terms.",
+      "ingestion_policy": "Store official letter URLs, year, author, short excerpts, themes.",
+      "best_initial_works": "2004 Owner’s Manual; 2019 Larry and Sergey transition letter.",
+      "notes": "Long-termism, innovation, governance, founder-led culture."
+    },
+    {
+      "priority": 14,
+      "name": "Mark Zuckerberg",
+      "company": "Meta / Facebook",
+      "canon": "The Hacker Way / founder letters",
+      "primary_url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312512034517/d287954ds1.htm",
+      "secondary_url": "https://about.fb.com/news/2021/10/founders-letter/",
+      "availability_online": "High for key letters — S-1 public via SEC; later founder letters on Meta/About Facebook.",
+      "content_format": "SEC filing; corporate blog posts",
+      "recommended_mvp_status": "Index + link; use snippets, not full corporate copy until reviewed.",
+      "ingestion_policy": "Parse SEC S-1 founder letter; store metadata and excerpts.",
+      "best_initial_works": "The Hacker Way; 2021 Founder’s Letter.",
+      "notes": "Mission, social products, iteration, company culture."
+    },
+    {
+      "priority": 15,
+      "name": "Elon Musk",
+      "company": "Tesla / SpaceX",
+      "canon": "Tesla Master Plans",
+      "primary_url": "https://www.tesla.com/master-plans",
+      "secondary_url": "https://www.tesla.com/blog",
+      "availability_online": "Very high for Tesla master plans — official Tesla page.",
+      "content_format": "Official web pages/blog posts",
+      "recommended_mvp_status": "Index + link; snippets only.",
+      "ingestion_policy": "Store plan titles, dates, Tesla URLs, summaries.",
+      "best_initial_works": "Secret Master Plan; Master Plan Part Deux; Master Plan Part 3; Master Plan Part 4.",
+      "notes": "Mission sequencing, strategic narrative, vertical integration."
+    },
+    {
+      "priority": 16,
+      "name": "Jason Fried & David Heinemeier Hansson",
+      "company": "Basecamp / 37signals",
+      "canon": "Getting Real; Signal v. Noise; HEY World essays",
+      "primary_url": "https://basecamp.com/gettingreal",
+      "secondary_url": "https://37signals.com/",
+      "availability_online": "High — Getting Real is freely online; other books and essays vary.",
+      "content_format": "Online book, blog posts, essays",
+      "recommended_mvp_status": "Index/link; ask permission for full-text hosting outside official page.",
+      "ingestion_policy": "Store chapter titles and URLs; link to official book.",
+      "best_initial_works": "Getting Real; Rework ideas; Calm Company essays.",
+      "notes": "Minimalism, product constraints, small teams, independent business."
+    },
+    {
+      "priority": 17,
+      "name": "Fred Wilson",
+      "company": "Union Square Ventures",
+      "canon": "AVC and MBA Mondays",
+      "primary_url": "https://avc.com/category/mba-mondays/",
+      "secondary_url": "https://avc.com/archive/",
+      "availability_online": "Very high — AVC archive and MBA Mondays category are public.",
+      "content_format": "Blog posts",
+      "recommended_mvp_status": "Index + link; short excerpts only.",
+      "ingestion_policy": "Store post metadata, topics, excerpts, canonical links.",
+      "best_initial_works": "What a CEO Does; MBA Mondays: Finance, Board, Equity, Revenue Models.",
+      "notes": "Plain-English startup business curriculum."
+    },
+    {
+      "priority": 18,
+      "name": "Bill Gurley",
+      "company": "Benchmark",
+      "canon": "Above the Crowd essays",
+      "primary_url": "https://abovethecrowd.com/archives/",
+      "secondary_url": "https://abovethecrowd.com/2011/05/24/all-revenue-is-not-created-equal-the-keys-to-the-10x-revenue-club/",
+      "availability_online": "High — blog archive is public.",
+      "content_format": "Blog posts",
+      "recommended_mvp_status": "Index + link; excerpts only.",
+      "ingestion_policy": "Store post metadata, original URLs, short excerpts, topic tags.",
+      "best_initial_works": "All Revenue Is Not Created Equal; All Markets Are Not Created Equal; On IPOs and marketplaces.",
+      "notes": "Markets, revenue quality, unit economics, venture cycles."
+    },
+    {
+      "priority": 19,
+      "name": "Sam Altman",
+      "company": "Y Combinator / OpenAI",
+      "canon": "Startup Playbook and blog archive",
+      "primary_url": "https://playbook.samaltman.com/",
+      "secondary_url": "https://blog.samaltman.com/archive",
+      "availability_online": "High — official playbook and blog archive online.",
+      "content_format": "Online playbook and blog posts",
+      "recommended_mvp_status": "Index + link; excerpts only.",
+      "ingestion_policy": "Store titles, dates, URLs, excerpts, themes.",
+      "best_initial_works": "Startup Playbook; Startup Advice; The days are long but the decades are short; Reflections.",
+      "notes": "Startups, ambition, AI, career judgment."
+    },
+    {
+      "priority": 20,
+      "name": "Naval Ravikant",
+      "company": "AngelList",
+      "canon": "The Almanack; How to Get Rich; Naval podcast/essays",
+      "primary_url": "https://www.navalmanack.com/",
+      "secondary_url": "https://nav.al/",
+      "availability_online": "Very high — Almanack is free to read/download; Naval’s site hosts posts/podcasts.",
+      "content_format": "Online book, PDF/EPUB, blog/podcast transcripts",
+      "recommended_mvp_status": "Index/link; use license/terms review before hosting complete book.",
+      "ingestion_policy": "Store chapter and post metadata, excerpts, URLs, topic tags.",
+      "best_initial_works": "How to Get Rich; Seek wealth not money or status; Accountability/leverage/specific knowledge passages.",
+      "notes": "Leverage, wealth creation, judgment, philosophy."
+    },
+    {
+      "priority": 21,
+      "name": "Joel Spolsky",
+      "company": "Fog Creek / Trello / Stack Overflow",
+      "canon": "Joel on Software",
+      "primary_url": "https://www.joelonsoftware.com/archives/",
+      "secondary_url": "https://www.joelonsoftware.com/",
+      "availability_online": "Very high — official archive lists 1,114 posts over 16 years.",
+      "content_format": "Blog posts",
+      "recommended_mvp_status": "Index + link; excerpts only.",
+      "ingestion_policy": "Store archive metadata, topics, dates, excerpts, canonical links.",
+      "best_initial_works": "Things You Should Never Do; The Joel Test; Strategy Letter series; Making Wrong Code Look Wrong.",
+      "notes": "Software business, engineering management, product quality."
+    },
+    {
+      "priority": 22,
+      "name": "Brian Chesky",
+      "company": "Airbnb",
+      "canon": "Airbnb layoff letter; S-1/founder letters",
+      "primary_url": "https://news.airbnb.com/a-message-from-co-founder-and-ceo-brian-chesky/",
+      "secondary_url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312520294801/d81668ds1.htm",
+      "availability_online": "Moderate to high — key letters official via Airbnb Newsroom and SEC.",
+      "content_format": "Corporate blog letter; SEC filing",
+      "recommended_mvp_status": "Index + link; snippets only.",
+      "ingestion_policy": "Store letter metadata and short excerpts; link to official source.",
+      "best_initial_works": "A Message from Co-Founder and CEO Brian Chesky; What Makes Airbnb, Airbnb.",
+      "notes": "Crisis communication, stakeholder empathy, design-led founder mode."
+    },
+    {
+      "priority": 23,
+      "name": "Stewart Butterfield",
+      "company": "Slack / Tiny Speck",
+      "canon": "We Don’t Sell Saddles Here",
+      "primary_url": "https://medium.com/@stewart/we-dont-sell-saddles-here-4c59524d650d",
+      "secondary_url": "https://slack.com/blog",
+      "availability_online": "High for the key memo — published by Butterfield on Medium.",
+      "content_format": "Medium post / memo",
+      "recommended_mvp_status": "Index + link; short excerpts only.",
+      "ingestion_policy": "Store memo metadata, link, excerpt, and product-positioning tags.",
+      "best_initial_works": "We Don’t Sell Saddles Here.",
+      "notes": "Positioning, Jobs-to-be-Done, selling transformation not software."
+    },
+    {
+      "priority": 24,
+      "name": "John C. Bogle",
+      "company": "Vanguard",
+      "canon": "Speeches, papers, letters, op-eds",
+      "primary_url": "https://boglecenter.net/bogle-archive/",
+      "secondary_url": "https://boglecenter.net/resources/",
+      "availability_online": "High — Bogle Center archive links speeches, papers, op-eds, letters, testimony.",
+      "content_format": "Archive pages, PDFs, articles",
+      "recommended_mvp_status": "Index + link; verify individual document rights.",
+      "ingestion_policy": "Store metadata and source URLs; use excerpts and summaries.",
+      "best_initial_works": "Enough; The Telltale Chart; Mutual fund fiduciary letters; index investing speeches.",
+      "notes": "Investor stewardship, low-cost indexing, long-term compounding."
+    },
+    {
+      "priority": 25,
+      "name": "Peter Thiel",
+      "company": "PayPal / Palantir / Founders Fund",
+      "canon": "CS183 startup notes and Zero to One ideas",
+      "primary_url": "https://blakemasters.tumblr.com/peter-thiels-cs183-startup",
+      "secondary_url": "https://www.foundersfund.com/team/peter-thiel/",
+      "availability_online": "Moderate — Stanford CS183 notes are online; finished book is commercial.",
+      "content_format": "Course notes; book",
+      "recommended_mvp_status": "Index notes + link to book; do not host Zero to One full text.",
+      "ingestion_policy": "Store class-note metadata and excerpts; link to official/commercial book.",
+      "best_initial_works": "CS183 Class 1–20; The Challenge of the Future; Competition is for Losers.",
+      "notes": "Contrarian strategy, monopoly, distribution, power laws."
+    }
+  ],
+  "image_sources": [
+    {
+      "name": "Warren Buffett",
+      "company": "Berkshire Hathaway",
+      "primary_image_source": "https://commons.wikimedia.org/wiki/Category:Warren_Buffett",
+      "secondary_source": "https://www.berkshirehathaway.com/",
+      "image_rights_status": "Prefer Wikimedia Commons CC/public-domain files with attribution; Berkshire site images need permission.",
+      "recommended_treatment": "High-res editorial portrait; monochrome/sepia crop; no deepfakes or stylized transformations.",
+      "notes": "Use older annual-meeting/press images only if license is clear."
+    },
+    {
+      "name": "Jeff Bezos",
+      "company": "Amazon",
+      "primary_image_source": "https://commons.wikimedia.org/wiki/Category:Jeff_Bezos",
+      "secondary_source": "https://www.aboutamazon.com/",
+      "image_rights_status": "Prefer Wikimedia Commons or Amazon press images with license/permission check.",
+      "recommended_treatment": "Clean headshot, neutral background, 4:5 crop.",
+      "notes": "Avoid paparazzi/editorial images from news agencies."
+    },
+    {
+      "name": "Paul Graham",
+      "company": "Y Combinator",
+      "primary_image_source": "https://www.paulgraham.com/bio.html",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Paul_Graham_(programmer)",
+      "image_rights_status": "Official personal-site images and Wikimedia candidates require license check.",
+      "recommended_treatment": "Founder-writer portrait; subdued crop.",
+      "notes": "Paul Graham’s site is the canonical identity source, but do not assume image reuse rights."
+    },
+    {
+      "name": "Howard Marks",
+      "company": "Oaktree Capital",
+      "primary_image_source": "https://www.oaktreecapital.com/about/leadership/bio/howard-marks",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Howard_Marks_(investor)",
+      "image_rights_status": "Oaktree bio image likely copyrighted; use with permission or source CC alternative.",
+      "recommended_treatment": "Investor memo author portrait; warm neutral background.",
+      "notes": "Request Oaktree media permission for high-quality use."
+    },
+    {
+      "name": "Charlie Munger",
+      "company": "Berkshire Hathaway / Wesco",
+      "primary_image_source": "https://commons.wikimedia.org/wiki/Category:Charlie_Munger",
+      "secondary_source": "https://www.berkshirehathaway.com/wesco/WescoHome.html",
+      "image_rights_status": "Prefer Commons files with license attribution; Berkshire pages are not image libraries.",
+      "recommended_treatment": "Classic close-up portrait; pair with Buffett collection when relevant.",
+      "notes": "Use respectful treatment given posthumous status."
+    },
+    {
+      "name": "Steve Jobs",
+      "company": "Apple / Pixar / NeXT",
+      "primary_image_source": "https://stevejobsarchive.com/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Steve_Jobs",
+      "image_rights_status": "Steve Jobs Archive photos are rights-sensitive; prefer official links or Commons-licensed images.",
+      "recommended_treatment": "Minimal, iconic, high contrast; avoid overused/unlicensed Getty/AP photos.",
+      "notes": "Jobs image rights are tightly controlled; safest MVP uses initials/illustration unless licensed."
+    },
+    {
+      "name": "Andy Grove",
+      "company": "Intel",
+      "primary_image_source": "https://www.intel.com/pressroom/archive/speeches/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Andrew_Grove",
+      "image_rights_status": "Intel archive images need permission unless explicitly licensed; Commons may have usable images.",
+      "recommended_treatment": "Historical operator portrait, archival captioning.",
+      "notes": "Good candidate for public-domain/old conference imagery search."
+    },
+    {
+      "name": "Bill Gates",
+      "company": "Microsoft / Gates Foundation",
+      "primary_image_source": "https://www.gatesnotes.com/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Bill_Gates",
+      "image_rights_status": "Prefer GatesNotes/media-kit permission or Wikimedia Commons licensed images.",
+      "recommended_treatment": "Modern learning/philanthropy portrait; neutral crop.",
+      "notes": "Separate Microsoft-era and Gates Foundation-era imagery in metadata."
+    },
+    {
+      "name": "Reed Hastings",
+      "company": "Netflix",
+      "primary_image_source": "https://about.netflix.com/en/leadership",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Reed_Hastings",
+      "image_rights_status": "Netflix leadership images likely copyrighted; request permission or use CC alternative.",
+      "recommended_treatment": "Culture memo card image; clean headshot.",
+      "notes": "Pair with Netflix culture/deck visuals rather than only portrait."
+    },
+    {
+      "name": "Ray Dalio",
+      "company": "Bridgewater Associates",
+      "primary_image_source": "https://www.principles.com/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Ray_Dalio",
+      "image_rights_status": "Principles/Bridgewater images likely copyrighted; Commons may have CC photos.",
+      "recommended_treatment": "Macro/investor author portrait; calm, editorial tone.",
+      "notes": "Use book/Principles visual motifs only with permission."
+    },
+    {
+      "name": "Ben Horowitz",
+      "company": "Andreessen Horowitz",
+      "primary_image_source": "https://a16z.com/author/ben-horowitz/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Ben_Horowitz",
+      "image_rights_status": "a16z author headshots likely copyrighted; request permission; Commons candidates need check.",
+      "recommended_treatment": "CEO coach portrait, direct/energetic crop.",
+      "notes": "Could use a16z podcast imagery if licensed."
+    },
+    {
+      "name": "Marc Andreessen",
+      "company": "Andreessen Horowitz / Netscape",
+      "primary_image_source": "https://a16z.com/author/marc-andreessen/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Marc_Andreessen",
+      "image_rights_status": "a16z author headshots likely copyrighted; use permission or CC.",
+      "recommended_treatment": "Tech strategist portrait; avoid meme-style social images.",
+      "notes": "Use same crop system as Ben Horowitz."
+    },
+    {
+      "name": "Larry Page & Sergey Brin",
+      "company": "Google / Alphabet",
+      "primary_image_source": "https://abc.xyz/investor/founders-letters/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Larry_Page",
+      "image_rights_status": "Alphabet investor site logos/signatures not portrait licenses; prefer Commons CC portraits.",
+      "recommended_treatment": "Two-founder paired card; optional split portrait.",
+      "notes": "Also search Commons Category:Sergey Brin."
+    },
+    {
+      "name": "Mark Zuckerberg",
+      "company": "Meta / Facebook",
+      "primary_image_source": "https://about.meta.com/media-gallery/executives/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Mark_Zuckerberg",
+      "image_rights_status": "Meta media gallery may have usage rules; Commons alternatives available.",
+      "recommended_treatment": "Simple founder letter portrait; neutral crop.",
+      "notes": "Check Meta media terms before local storage."
+    },
+    {
+      "name": "Elon Musk",
+      "company": "Tesla / SpaceX",
+      "primary_image_source": "https://www.tesla.com/master-plans",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Elon_Musk",
+      "image_rights_status": "Use Commons/official media with strict attribution; news images often not reusable.",
+      "recommended_treatment": "Strategic-plan card; avoid celebrity/tabloid imagery.",
+      "notes": "Tesla site itself is not a portrait source."
+    },
+    {
+      "name": "Jason Fried & DHH",
+      "company": "Basecamp / 37signals",
+      "primary_image_source": "https://37signals.com/about",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:David_Heinemeier_Hansson",
+      "image_rights_status": "37signals images likely copyrighted; use permission or CC alternatives.",
+      "recommended_treatment": "Paired small-team/product card.",
+      "notes": "Also check Jason Fried Commons/category if available."
+    },
+    {
+      "name": "Fred Wilson",
+      "company": "Union Square Ventures",
+      "primary_image_source": "https://www.usv.com/people/fred-wilson/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Fred_Wilson_(financier)",
+      "image_rights_status": "USV profile image likely copyrighted; request permission or use CC alternatives.",
+      "recommended_treatment": "VC educator portrait; comfortable, blog-native crop.",
+      "notes": "AVC site avatar may not be licensed for reuse."
+    },
+    {
+      "name": "Bill Gurley",
+      "company": "Benchmark",
+      "primary_image_source": "https://abovethecrowd.com/",
+      "secondary_source": "https://www.santafe.edu/people/profile/bill-gurley",
+      "image_rights_status": "Use with permission unless SFI/Commons license is explicit.",
+      "recommended_treatment": "Analyst/investor portrait; sharp editorial crop.",
+      "notes": "Benchmark profile may no longer be primary; verify current source."
+    },
+    {
+      "name": "Sam Altman",
+      "company": "Y Combinator / OpenAI",
+      "primary_image_source": "https://blog.samaltman.com/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Sam_Altman",
+      "image_rights_status": "OpenAI/blog images need license check; Commons has candidates.",
+      "recommended_treatment": "Startup/AI leadership portrait; modern clean crop.",
+      "notes": "Avoid using OpenAI brand assets without brand approval."
+    },
+    {
+      "name": "Naval Ravikant",
+      "company": "AngelList",
+      "primary_image_source": "https://nav.al/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Naval_Ravikant",
+      "image_rights_status": "Personal-site and podcast images likely copyrighted; Commons candidates need license check.",
+      "recommended_treatment": "Minimal philosopher-investor portrait; high whitespace.",
+      "notes": "Consider typography-led card instead of photo for Naval."
+    },
+    {
+      "name": "Joel Spolsky",
+      "company": "Fog Creek / Trello / Stack Overflow",
+      "primary_image_source": "https://www.joelonsoftware.com/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Joel_Spolsky",
+      "image_rights_status": "Site image likely copyrighted unless license stated; Commons may be usable.",
+      "recommended_treatment": "Developer/business writer portrait; approachable crop.",
+      "notes": "Stack Overflow branding requires separate permission."
+    },
+    {
+      "name": "Brian Chesky",
+      "company": "Airbnb",
+      "primary_image_source": "https://news.airbnb.com/leadership/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Brian_Chesky",
+      "image_rights_status": "Airbnb newsroom images likely controlled; request permission or use CC alternatives.",
+      "recommended_treatment": "Design-founder portrait; warm, human tone.",
+      "notes": "Good candidate for media-kit request."
+    },
+    {
+      "name": "Stewart Butterfield",
+      "company": "Slack / Tiny Speck",
+      "primary_image_source": "https://medium.com/@stewart",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Stewart_Butterfield",
+      "image_rights_status": "Medium/profile image not enough for reuse; use Commons or permission.",
+      "recommended_treatment": "Product-positioning memo author card.",
+      "notes": "Slack/Salesforce assets need terms review."
+    },
+    {
+      "name": "John C. Bogle",
+      "company": "Vanguard",
+      "primary_image_source": "https://boglecenter.net/bogle-archive/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:John_C._Bogle",
+      "image_rights_status": "Bogle Center/Vanguard images likely copyrighted; use permission or CC alternatives.",
+      "recommended_treatment": "Legacy investor portrait; dignified and archival.",
+      "notes": "Posthumous image use should be conservative."
+    },
+    {
+      "name": "Peter Thiel",
+      "company": "PayPal / Palantir / Founders Fund",
+      "primary_image_source": "https://www.foundersfund.com/team/peter-thiel/",
+      "secondary_source": "https://commons.wikimedia.org/wiki/Category:Peter_Thiel",
+      "image_rights_status": "Founders Fund image likely copyrighted; Commons candidates with attribution preferred.",
+      "recommended_treatment": "Contrarian strategy portrait; dark-neutral crop.",
+      "notes": "Avoid politically loaded imagery; keep product editorial."
+    }
+  ]
+}
